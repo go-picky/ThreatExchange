@@ -195,7 +195,7 @@ bool hashVideoFile(
   ss << quoted(inputVideoFileName);
   std::string escapedInputVideoFileName = ss.str();
   std::string ffmpegLogLevel =
-      verbose ? "" : "-loglevel warning -hide_banner -stats";
+      verbose ? "" : "-loglevel error -hide_banner -nostats";
 
   std::string command = ffmpegPath + " " + ffmpegLogLevel + " -nostdin -i " +
       escapedInputVideoFileName + " -s " +
